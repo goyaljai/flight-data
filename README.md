@@ -1,5 +1,7 @@
 # India Daily Context Dataset
 
+[Browse monthly CSVs](data/) · [Collector source](collector/) · [Local usage](#local-usage)
+
 This standalone Python collector publishes monthly `daily_context.csv` files for 15 Indian cities. Each observed city/date has two rows: `morning` at 09:00 IST and `late_afternoon` at 18:00 IST.
 
 ## Published data
@@ -27,9 +29,9 @@ The VM remains in UTC and cron runs at:
 12:30 UTC = 18:00 IST
 ```
 
-Each run loads the root-only `SERPAPI_API_KEY`, collects incrementally, writes private source state under `/var/lib/jai-dontdelete`, publishes only `data/YYYY/MM/daily_context.csv`, commits changed outputs, and pushes to GitHub. The runtime source state is separate from the Git checkout.
+Each run loads the root-only `SERPAPI_API_KEY`, collects incrementally, keeps the source state in a separate runtime directory, publishes only `data/YYYY/MM/daily_context.csv`, commits changed outputs, and pushes to GitHub. The runtime source state is separate from the Git checkout.
 
-Dates are written through today only. Daily aggregate weather for the current date becomes available on the following run; current-day slot rows are still published immediately. A month rolls over automatically without manual date edits.
+Dates are written through the collection date only. Daily aggregate weather for the current date becomes available on the following run; current-day slot rows are still published immediately. A month rolls over automatically without manual date edits.
 
 ## Local usage
 
